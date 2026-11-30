@@ -9,17 +9,20 @@ The layout follows the clinic's chosen reference site (연세마음똑똑): a wh
 interior photo on the home page, short home sections that link to sub-pages, and floating buttons.
 
 ```
-index.html     home: hero, 의료진 안내, 진료 시간, 오시는 길, 병원 둘러보기
-doctor.html    의료진 소개: profile, 약력, 학회 및 대외 활동, 주요 논문
-clinic.html    병원 둘러보기: photo slider
-info.html      진료안내: 오시는 길 (map, address, transit) and 진료시간
+index.html      home: hero, 의료진 안내, 진료과목, 진료 시간, 오시는 길, 둘러보기
+doctor.html     의료진: profile, 약력, 학회 및 대외 활동, 주요 논문
+subjects.html   진료과목: 정신건강의학과, 소아청소년정신건강의학과
+hours.html      진료시간
+clinic.html     둘러보기: photo slider (no captions, at Dr. Song's request)
+location.html   오시는 길: map, address, transit
 assets/css/style.css   all styles; colour tokens at the top (:root)
 assets/js/main.js      photo slider, back-to-top button
 assets/img/            logos, doctor photo, clinic photos
 ```
 
-"건강정보" in the menu links to the clinic's Naver blog (blog.naver.com/yonseiwise).
-The header, footer and floating buttons are repeated in all four HTML files: change them in every file.
+Menu order set by Dr. Song: 의료진 / 진료과목 / 진료시간 / 둘러보기 / 오시는 길.
+The floating "blog" button and the footer link to the clinic's Naver blog (blog.naver.com/yonseiwise).
+The header, footer and floating buttons are repeated in all six HTML files: change them in every file.
 
 ## Design notes
 
@@ -35,11 +38,11 @@ The header, footer and floating buttons are repeated in all four HTML files: cha
 
 ## Common edits
 
-- **Hours**: update the 진료 시간 list in `index.html`, the cards in `info.html`, and the footer line in all four files.
+- **Hours**: update the 진료 시간 list in `index.html`, the cards in `hours.html`, and the footer line in all six files.
   The site shows the regular schedule only. It does not compute "open now" because the clinic
   sometimes closes on short notice.
 - **Add tour photos**: resize to about 1600px on the long side, save to `assets/img/clinic/`, and copy a
-  `<figure class="slide">` inside `.slider-track` in `clinic.html`. The slider dots are created automatically.
+  `<figure class="slide">` inside `.slider-track` in `clinic.html` (no caption). The slider dots are created automatically.
 
 ## Content policy
 
