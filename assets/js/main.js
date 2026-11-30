@@ -1,43 +1,52 @@
 (function () {
   'use strict';
 
-  // ---------- Header: hidden over the hero, slides in after scrolling past it ----------
-  var header = document.querySelector('.site-header');
-  var panel = document.querySelector('.hero');
-  var toggle = document.querySelector('.nav-toggle');
-  var nav = document.getElementById('site-nav');
-  var heroMenu = document.querySelector('.hero-menu');
-  var menuOpen = false;
-
-  function update() {
-    var threshold = panel ? panel.offsetHeight * 0.55 : 80;
-    header.classList.toggle('show', menuOpen || window.scrollY > threshold);
+  // ---------- Back-to-top button ----------
+  var top = document.querySelector('.quick-top');
+  if (top) {
+    var onScroll = function () { top.classList.toggle('show', window.scrollY > 400); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
   }
-  function setMenu(open) {
-    menuOpen = open;
-    if (toggle) toggle.setAttribute('aria-expanded', String(open));
-    if (nav) nav.classList.toggle('open', open);
-    update();
-  }
-  if (toggle) toggle.addEventListener('click', function () { setMenu(!menuOpen); });
-  if (heroMenu) heroMenu.addEventListener('click', function () { setMenu(true); });
-  if (nav) nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') setMenu(false); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menuOpen) setMenu(false); });
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  update();
 
-  // ---------- Copy address ----------
-  document.querySelectorAll('[data-copy]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var value = btn.getAttribute('data-copy');
-      var done = function () {
-        var prev = btn.textContent;
-        btn.textContent = '복사되었습니다';
-        setTimeout(function () { btn.textContent = prev; }, 1600);
-      };
-      if (navigator.clipboard) navigator.clipboard.writeText(value).then(done, function () {});
+  // ---------- Photo slider (병원 둘러보기) ----------
+  document.querySelectorAll('[data-slider]').forEach(function (slider) {
+    var track = slider.querySelector('.slider-track');
+    var slides = track.children;
+    var dots = slider.querySelector('.slider-dots');
+    var index = 0;
+
+    function go(n) {
+      index = (n + slides.length) % slides.length;
+      track.style.transform = 'translateX(' + (-100 * index) + '%)';
+      Array.prototype.forEach.call(dots.children, function (d, k) { d.setAttribute('aria-selected', String(k === index)); });
+      // load the next image ahead of time
+      var next = slides[(index + 1) % slides.length].querySelector('img');
+      if (next) next.loading = 'eager';
+    }
+
+    for (var i = 0; i < slides.length; i++) {
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.setAttribute('role', 'tab');
+      dot.setAttribute('aria-label', (i + 1) + '번째 사진');
+      dot.addEventListener('click', go.bind(null, i));
+      dots.appendChild(dot);
+    }
+    slider.querySelector('.prev').addEventListener('click', function () { go(index - 1); });
+    slider.querySelector('.next').addEventListener('click', function () { go(index + 1); });
+
+    // swipe on touch screens
+    var startX = null;
+    slider.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+    slider.addEventListener('touchend', function (e) {
+      if (startX === null) return;
+      var dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
+      startX = null;
     });
+    go(0);
   });
 
   var year = document.getElementById('year');

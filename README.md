@@ -5,17 +5,21 @@ No build step: plain HTML, CSS and JS. Works on GitHub Pages, Netlify, Vercel or
 
 ## Structure
 
+The layout follows the clinic's chosen reference site (연세마음똑똑): a white header, a full-width
+interior photo on the home page, short home sections that link to sub-pages, and floating buttons.
+
 ```
-index.html              all page content (Korean)
-assets/css/style.css    styles; colour tokens at the top (:root)
-assets/js/main.js       mobile menu, header shadow, address copy
-assets/img/logo.svg     full logo (Yonsei seal + 연세와이즈정신건강의학과), brochure gray
-assets/img/logo-indigo.svg  indigo version used large in the hero and in the scrolled header
-assets/img/logo-white.svg / logo-mono.svg   variants for dark backgrounds / currentColor
-assets/img/emblem.svg, favicon.svg          seal only
-assets/img/dr-song.jpg  profile photo
-assets/img/clinic/      interior photos
+index.html     home: hero, 의료진 안내, 진료 시간, 오시는 길, 병원 둘러보기
+doctor.html    의료진 소개: profile, 약력, 학회 및 대외 활동, 주요 논문
+clinic.html    병원 둘러보기: photo slider
+info.html      진료안내: 오시는 길 (map, address, transit) and 진료시간
+assets/css/style.css   all styles; colour tokens at the top (:root)
+assets/js/main.js      photo slider, back-to-top button
+assets/img/            logos, doctor photo, clinic photos
 ```
+
+"건강정보" in the menu links to the clinic's Naver blog (blog.naver.com/yonseiwise).
+The header, footer and floating buttons are repeated in all four HTML files: change them in every file.
 
 ## Design notes
 
@@ -28,17 +32,14 @@ assets/img/clinic/      interior photos
 - The gallery reception photo (`reception-light.jpg`) was perspective-corrected: the original had about a 1.5° slope
   along the desk and floor.
 
-- Hero: an arched doorway (from the clinic's reception arch) holding the logo, Dr. Song's quote and two
-  buttons, with outline arches behind it and faint diagonal light like the sun through the blinds.
-  The fixed header stays hidden until the visitor scrolls past about half the hero, then slides in.
 
 ## Common edits
 
-- **Hours**: update the table in `#hours` and the footer line in `index.html`.
+- **Hours**: update the 진료 시간 list in `index.html`, the cards in `info.html`, and the footer line in all four files.
   The site shows the regular schedule only. It does not compute "open now" because the clinic
   sometimes closes on short notice.
-- **Add gallery photos**: resize to about 1600px on the long side, save to `assets/img/clinic/`, and copy a
-  `<figure class="g-item">` inside `.gallery`. Add `g-wide` (2x2) or `g-tall` (1x2) for bigger tiles.
+- **Add tour photos**: resize to about 1600px on the long side, save to `assets/img/clinic/`, and copy a
+  `<figure class="slide">` inside `.slider-track` in `clinic.html`. The slider dots are created automatically.
 
 ## Content policy
 
