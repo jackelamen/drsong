@@ -227,7 +227,8 @@ a.subj-card:hover { border-color: var(--navy); transform: translateY(-2px); }
 
 @media (max-width: 720px) {
   :root { --header-h: 150px; }
-  .header-inner { height: auto; grid-template-columns: 1fr; gap: 0; padding-top: 14px; }
+  .header-inner { height: auto; grid-template-columns: 1fr; gap: 0; }
+  .site-header .brand { padding-top: 14px; }
   .brand { justify-self: center; }
   .brand img { height: 30px; }
   .gnb { display: grid; grid-template-columns: repeat(3, 1fr); margin: 10px -16px 0; padding: 4px 8px; border-top: 1px solid var(--line); }
