@@ -158,6 +158,18 @@ a.subj-card:hover { border-color: var(--navy); transform: translateY(-2px); }
 .subj-card span { font-size: 14px; color: var(--muted); }
 .subj-grid-page { max-width: 880px; margin: 0 auto; }
 .subjects-page, .hours-page { padding: 48px 0 120px; }
+.subj-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.subj-list li { padding: 6px 14px; border-radius: 999px; background: var(--sky-soft); color: var(--navy); font-size: 15px; font-weight: 600; }
+.sec-sub { margin-top: 64px; }
+.sec-sub h3 { font-size: 24px; font-weight: 700; color: var(--ink); }
+.test-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 24px; }
+.test-item { padding: 28px 30px; border-radius: 16px; background: #fff; border: 1px solid var(--line); }
+.test-item h3 { font-size: 18px; font-weight: 700; color: var(--navy); }
+.test-item p { margin-top: 10px; font-size: 15px; line-height: 1.75; color: var(--text); }
+.subj-page-inner { max-width: 960px; margin: 0 auto; }
+.subj-page-inner .subj-grid { margin-top: 0; }
+.page-title-sub { padding-top: 80px; }
+.subjects-page .test-item { background: var(--gray-bg); border: 0; }
 .hours-page .hcard { background: var(--gray-bg); }
 
 /* 주차안내 */
@@ -260,7 +272,9 @@ a.subj-card:hover { border-color: var(--navy); transform: translateY(-2px); }
   .slider-btn { width: 36px; height: 36px; }
   .slider-btn.prev { left: 10px; }
   .slider-btn.next { right: 10px; }
-  .hours-cards, .subj-grid { grid-template-columns: 1fr; }
+  .hours-cards, .subj-grid, .test-list { grid-template-columns: 1fr; }
+  .test-item { padding: 22px 20px; }
+  .sec-sub { margin-top: 48px; }
   .subj-card { padding: 28px 24px; }
   .quick { right: 12px; bottom: 16px; }
   .quick-btn { width: 46px; height: 46px; }

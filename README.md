@@ -11,7 +11,7 @@ interior photo on the home page, short home sections that link to sub-pages, and
 ```
 index.html      home: hero (clinic name + 예약하기), 의료진 (full profile, 약력, 학회, 주요 논문),
                 진료과목, 진료 시간, 오시는 길, 둘러보기, 주차안내
-subjects.html   진료과목
+subjects.html   진료과목 (성인정신과, 소아청소년정신과) and 검사프로그램, text from Dr. Song
 hours.html      진료시간
 clinic.html     둘러보기: photo slider incl. 뇌파실 and 놀이치료실 (no captions)
 location.html   오시는 길
